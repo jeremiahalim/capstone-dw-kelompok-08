@@ -82,7 +82,7 @@ Seluruh tahapan dijalankan melalui satu perintah `python pipeline.py`:
 ## Cara menjalankan ulang
 
 ```bash
-git clone [https://github.com/jeremiahalim/capstone-dw-kelompok-08.git](https://github.com/jeremiahalim/capstone-dw-kelompok-08.git) && cd capstone-dw-kelompok-08
+git clone https://github.com/jeremiahalim/capstone-dw-kelompok-08.git && cd capstone-dw-kelompok-08
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python unduh_data.py --kasus 8
