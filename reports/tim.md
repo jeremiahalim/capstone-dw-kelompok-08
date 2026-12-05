@@ -1,10 +1,16 @@
 # Laporan tim Kelompok 8 (IJAZAH HUNTER), kasus 08 Kesetaraan dan penyelesaian pendidikan
-
-Status: draf akhir Sprint 1 (bahan Demo Sprint 1). Seluruh angka ditarik ulang dari `data/silver/silver.parquet`, `reports/`, dan `log-keputusan.csv` (`K-001` s.d. `K-013`, total 12 keputusan).
+Status: Laporan Akhir Final (Sprint 3). Seluruh angka ditarik ulang dari `data/silver/silver.parquet`, `data/
+gold/*.parquet`, `reports/`, dan `log-keputusan.csv` (`K-001` s.d. `K-017`, total 16 keputusan).
 
 ## Ringkasan
-
-Kasus 08 mengintegrasikan lima seri provinsi BPS (`var304`, `var2595`, `var2600`, `var1980`, `var2211`; 5,329 baris) dan dua seri nasional WDI (`SE.ENR.PRSC.FM.ZS`, `SE.PRM.CMPT.ZS`; 89 baris valid) menjadi tabel Silver pertama berisi **5,418 baris** dari **7 seri** dan **9 rincian unik**. Temuan kualitas data terpenting meliputi kode SDG dan satuan katalog awal yang keliru/kosong, perbedaan skala rasio BPS (`rasio_x100`) vs WDI (`rasio`), celah panel akibat pemekaran wilayah yang harus dipisahkan dari `missing` murni (Aceh 2005), serta patahan definisi APM 2007.
+Kasus 08 mengintegrasikan lima seri provinsi BPS (`var304`, `var2595`, `var2600`, `var1980`, `var2211`; 5.329
+baris) dan dua seri nasional WDI (`SE.ENR.PRSC.FM.ZS`, `SE.PRM.CMPT.ZS`; 89 baris valid) menjadi lapisan Silver
+(**5.418 baris**, 7 seri, 9 rincian unik), panel provinsi Gold (**769 baris** & **5.177 sel lineage**), tabel
+nasional Gold (**241 baris**), basis data DuckDB (**5 tabel berkunci primer, 100% COCOK**), dan tabel
+rekonsiliasi (**101 baris**). Temuan kualitas data terpenting adalah perbedaan angka penyelesaian SD BPS vs WDI
+(`-17,46` pp di 2015 menyempit ke `-2,12` pp di 2023; median absolut `7,38` pp) bukan galat data melainkan
+*definisi berbeda*, sementara celah panel pemekaran 38 provinsi (`527 belum_ada`, `69 batas_lama`) dan patahan
+definisi APM 2007 harus dipisahkan dari `missing` murni (3 sel Aceh 2005) tanpa imputasi.
 
 ## Data dan lineage
 
@@ -56,19 +62,52 @@ Pada seluruh **9 tahun beririsan**, WDI `SE.PRM.CMPT.ZS` selalu berada di atas B
 ### Penjelasan Kategori Selisih
 - **`definisi` (P1 `var1980 [jenjang=sd]` vs `SE.PRM.CMPT.ZS`):** BPS mengukur persentase penduduk kelompok umur 13-15 tahun yang telah menyelesaikan SD berbasis survei rumah tangga Susenas (`persen`, batas atas 100%), sedangkan WDI mengukur *gross intake ratio* ke kelas terakhir SD tanpa memandang umur dari data administratif UIS (`persen_apk`, dapat melebihi 100% saat banyak siswa masuk lebih awal/terlambat, terlihat pada 2015-2022). Penyempitan selisih mencerminkan berkurangnya porsi siswa di luar usia resmi kelas 6 SD.
 - **`definisi` (P2 `var2600` vs `SE.ENR.PRSC.FM.ZS`):** Dilaporkan sebagai *definisi berbeda* karena jenjang berbeda (Perguruan Tinggi pada BPS 2020-2025 vs gabungan SD+menengah pada WDI 1970-2018), skala berbeda (`rasio_x100` vs `rasio`), dan tidak ada tahun beririsan (0 tahun).
-- **`definisi` (P3 `var2595`):** Mengukur paritas kuintil pengeluaran jenjang SMA yang tidak memiliki seri pembanding kuintil pada paket WDI. Analisis revisi 142 rilis arsip WDI (`vintage`) dilanjutkan pada Sprint 3.
-## Validasi dan reproduksibilitas
+- **`definisi` (P3 `var2595`):** Mengukur paritas kuintil pengeluaran jenjang SMA yang tidak memiliki seri pembanding kuintil pada paket WDI. 
 
-- **Skema minimal Silver:** `python -m src.common.skema data/silver/silver.parquet` berakhir **LOLOS** (5,418 baris, 7 seri, 39 wilayah, 6 berkas sumber, 0 duplikat kunci).
-- **Validasi dasar Pandera & aturan Kasus 08 (`reports/validasi.md`):** **10/10 aturan LOLOS, 0 GAGAL** (mencakup keunikan kunci, satuan baku per seri, rentang nilai, rasio paritas masuk akal, tanpa total buatan, dan penyelesaian SMA tidak melebihi SD).
-- **Kamus data & penyimpanan SQL:** Semua 11 kolom Silver dan contoh penelusuran lineage tercatat di `docs/data-dictionary.md`; pemuatan Silver ke DuckDB dan perbandingan dokumen JSON disiapkan di `src/gold/` (Sprint 1-2).
+## Validasi dan reproduksibilitas
+- **Skema minimal Silver:** `python -m src.common.skema data/silver/silver.parquet` berakhir **LOLOS** (5.418
+baris, 7 seri, 39 wilayah, 6 berkas sumber, 0 duplikat kunci).
+- **Validasi otomatis Silver & Gold (`reports/validasi.md` & `reports/validasi_gold.md`):** **16/16 aturan
+LOLOS, 0 GAGAL** — terdiri atas 10 aturan Silver (keunikan kunci, satuan baku per seri, rentang nilai, rasio
+paritas masuk akal, tanpa total buatan, penyelesaian SMA tidak melebihi SD) dan 6 aturan keras Gold/
+rekonsiliasi (keunikan panel 769 baris & lineage 5.177 sel, satu satuan per indikator, kecocokan 1-ke-1 ke
+Silver, validitas tabel nasional 241 baris, dan kategori sah pada 9/9 baris rekonsiliasi berpasangan).
+- **Reproduksibilitas klon bersih:** Uji dari folder kosong (`python unduh_data.py --kasus 8` -> `python
+pipeline.py`) selesai penuh dalam **4,80 detik** (`4.802 s`, jauh di bawah batas 15 menit) tanpa langkah
+tangan; seluruh 5 berkas Parquet Silver/Gold/Rekonsiliasi **SAMA PERSIS** dengan yang ter-commit dan 5 tabel
+DuckDB berstatus **COCOK**.
+- **Draf Portofolio Sains Data ITERA:** https://sd.itera.ac.id/portofolio/#/p/capstone-dw-kelompok-08
+
+### Perintah reproduksi
+```bash
+git clone https://github.com/jeremiahalim/capstone-dw-kelompok-08.git && cd capstone-dw-kelompok-08
+python -m venv .venv && source .venv/bin/activate # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python unduh_data.py --kasus 8
+python pipeline.py
+python -m src.common.skema data/silver/silver.parquet
+```
+
+### Keterbatasan yang tersisa
+- **Arsip 142 rilis WDI (*vintage*) dan tolok ukur skala `pandas` vs `DuckDB` (Tahap 7):** belum dikerjakan
+karena cakupan Sprint 3 difokuskan pada perapian repositori, reproduksi klon bersih, laporan akhir, dan draf
+Portofolio; hal ini dicatat jujur sebagai ruang pengembangan berikutnya.
+- **Snapshot BPS tunggal:** paket data mentah saat ini memuat satu snapshot BPS (`2026-10-17`), sehingga aturan
+pemilihan snapshot terbaru (`K-017`) belum menemui revisi antar-snapshot nyata.
+- **Seri paritas tanpa pembanding sepadan:** `var2595` (paritas kuintil SMA) tidak memiliki seri pembanding
+kuintil di paket WDI, dan `var2600` (gender PT) tidak beririsan periode maupun jenjang dengan
+`SE.ENR.PRSC.FM.ZS` (SD+menengah).
 
 ## Pembagian kerja
-
 | Anggota | NIM | Komponen | Tugas Sampingan | Bagian Laporan |
 |---|---|---|---|---|
-| Jeremia Halim | 124450101 | Ekstraksi dan lineage (`src/ekstraksi/`) | Reproduksi dan demo | Data dan lineage |
-| Wielman Itolo Halawa | 124450072 | Profil dan pembersihan (`src/silver/`) | Koordinator | Masalah data (celah panel, anomali, patahan) |
-| Faiza Try Anjani | 124450075 | Transformasi dan panel (`src/silver/`) |  Analisis utama | Ringkasan, masalah data (katalog/satuan), draf `reports/tim.md` |
-| Caesar Ozora Alrando | 124450017 | Integrasi, penyimpanan, dan skala (`src/gold/`) | Penjaga data dan evaluasi | Integrasi dan rekonsiliasi |
-| Bima Ekayasa | 124450106 | Validasi dan dokumentasi (`src/validasi/`, `docs/`) | Integrator | Validasi, kamus data, dan reproduksibilitas |
+| Jeremia Halim | 124450101 | Ekstraksi & lineage (`src/ekstraksi/`), nasional & rekonsiliasi (`src/gold/`) |
+Reproduksi & demo | Data dan lineage, reproduksi & `README.md` |
+| Wielman Itolo Halawa | 124450072 | Profil, pembersihan (`src/silver/`), & aturan seleksi Gold (`src/gold/`) |
+Koordinator | Ringkasan, masalah data (celah, anomali, patahan), finalisasi `reports/tim.md` |
+| Faiza Try Anjani | 124450075 | Transformasi (`src/silver/`), panel Gold & ringkas integrasi (`src/gold/`) |
+Analisis utama | Masalah data (katalog/satuan), integrasi & rekonsiliasi |
+| Caesar Ozora Alrando | 124450017 | Penyimpanan SQL DuckDB & perbandingan JSON (`src/gold/`) | Penjaga data &
+evaluasi | Data dan lineage (pilihan DuckDB vs JSON) |
+| Bima Ekayasa | 124450106 | Validasi Silver/Gold & kamus data (`src/validasi/`, `docs/`) | Integrator |
+Validasi, kamus data, dan reproduksibilitas |
