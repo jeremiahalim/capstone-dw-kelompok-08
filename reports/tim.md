@@ -99,15 +99,11 @@ kuintil di paket WDI, dan `var2600` (gender PT) tidak beririsan periode maupun j
 `SE.ENR.PRSC.FM.ZS` (SD+menengah).
 
 ## Pembagian kerja
+
 | Anggota | NIM | Komponen | Tugas Sampingan | Bagian Laporan |
 |---|---|---|---|---|
-| Jeremia Halim | 124450101 | Ekstraksi & lineage (`src/ekstraksi/`), nasional & rekonsiliasi (`src/gold/`) |
-Reproduksi & demo | Data dan lineage, reproduksi & `README.md` |
-| Wielman Itolo Halawa | 124450072 | Profil, pembersihan (`src/silver/`), & aturan seleksi Gold (`src/gold/`) |
-Koordinator | Ringkasan, masalah data (celah, anomali, patahan), finalisasi `reports/tim.md` |
-| Faiza Try Anjani | 124450075 | Transformasi (`src/silver/`), panel Gold & ringkas integrasi (`src/gold/`) |
-Analisis utama | Masalah data (katalog/satuan), integrasi & rekonsiliasi |
-| Caesar Ozora Alrando | 124450017 | Penyimpanan SQL DuckDB & perbandingan JSON (`src/gold/`) | Penjaga data &
-evaluasi | Data dan lineage (pilihan DuckDB vs JSON) |
-| Bima Ekayasa | 124450106 | Validasi Silver/Gold & kamus data (`src/validasi/`, `docs/`) | Integrator |
-Validasi, kamus data, dan reproduksibilitas |
+| Jeremia Halim | 124450101 | Ekstraksi & lineage (`src/ekstraksi/`), nasional & rekonsiliasi (`src/gold/`) | Reproduksi & demo | Data dan lineage, reproduksi & `README.md` |
+| Wielman Itolo Halawa | 124450072 | Profil, pembersihan (`src/silver/`), & aturan seleksi Gold (`src/gold/`) | Koordinator | Ringkasan, masalah data (celah, anomali, patahan), finalisasi `reports/tim.md` |
+| Faiza Try Anjani | 124450075 | Transformasi (`src/silver/`), panel Gold & ringkas integrasi (`src/gold/`) | Analisis utama | Masalah data (katalog/satuan), integrasi & rekonsiliasi |
+| Caesar Ozora Alrando | 124450017 | Penyimpanan SQL DuckDB & perbandingan JSON (`src/gold/`) | Penjaga data & evaluasi | Data dan lineage (pilihan DuckDB vs JSON) |
+| Bima Ekayasa | 124450106 | Validasi Silver/Gold & kamus data (`src/validasi/`, `docs/`) | Integrator | Validasi, kamus data, dan reproduksibilitas |
