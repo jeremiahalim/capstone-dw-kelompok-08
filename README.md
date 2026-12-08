@@ -3,12 +3,12 @@
 **Kelompok 8 — IJAZAH HUNTER** | Capstone Data Wrangling — Program Studi Sains Data ITERA  
 **Kasus 08:** Kesetaraan dan penyelesaian pendidikan (`SD`, `SMP`, `SMA`, `PT` — 38 provinsi Indonesia, 2003–2025)
 
-[![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![pandas](https://img.shields.io/badge/pandas-2.2%2B-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
-[![DuckDB](https://img.shields.io/badge/DuckDB-1.0%2B-FFF000?style=flat-square&logo=duckdb&logoColor=black)](https://duckdb.org/)
-[![SDG](https://img.shields.io/badge/SDG-11%20%26%2015-4C9F38?style=flat-square)](https://sdgs.un.org/goals)
-[![Validasi](https://img.shields.io/badge/Validasi-16%2F17%20Lolos-2ea44f?style=flat-square)](reports/validasi.md)
-[![Lisensi](https://img.shields.io/badge/Lisensi-MIT%20%7C%20ODbL%201.0-0969DA?style=flat-square)](LICENSE)
+[https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white]
+[https://img.shields.io/badge/pandas-2.2+-150458?logo=pandas&logoColor=white]
+[https://img.shields.io/badge/DuckDB-1.0+-FFF000?logo=duckdb&logoColor=black]
+[https://img.shields.io/badge/SDG-4-4C9F38]
+[https://img.shields.io/badge/Validasi-16%2F16%20Lolos-brightgreen]
+[https://img.shields.io/badge/Lisensi-MIT%20%7C%20ODbL%201.0-007EC6]
 
 ## Pertanyaan yang Dijawab
 
