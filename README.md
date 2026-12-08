@@ -3,12 +3,14 @@
 **Kelompok 8 — IJAZAH HUNTER** | Capstone Data Wrangling — Program Studi Sains Data ITERA  
 **Kasus 08:** Kesetaraan dan penyelesaian pendidikan (`SD`, `SMP`, `SMA`, `PT` — 38 provinsi Indonesia, 2003–2025)
 
-[[https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white]](https://www.python.org/)
-[[https://img.shields.io/badge/pandas-2.2%2B-150458?style=flat-square&logo=pandas&logoColor=white]](https://pandas.pydata.org/)
-[[https://img.shields.io/badge/DuckDB-1.0%2B-FFF000?style=flat-square&logo=duckdb&logoColor=black]](https://duckdb.org/)
-[[https://img.shields.io/badge/SDG-4-4C9F38?style=flat-square]](https://sdgs.un.org/goals/goal4)
-[[https://img.shields.io/badge/Validasi-16%2F16%20Lolos-2ea44f?style=flat-square]](reports/validasi_gold.md)
-[[https://img.shields.io/badge/Lisensi-MIT%20%7C%20ODbL%201.0-0969DA?style=flat-square]](LICENSE)
+<p>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3"></a>
+  <a href="https://pandas.pydata.org/"><img src="https://img.shields.io/badge/pandas-2.2%2B-150458?style=flat-square&logo=pandas&logoColor=white" alt="pandas 2.2+"></a>
+  <a href="https://duckdb.org/"><img src="https://img.shields.io/badge/DuckDB-1.0%2B-FFF000?style=flat-square&logo=duckdb&logoColor=black" alt="DuckDB 1.0+"></a>
+  <a href="https://sdgs.un.org/goals/goal4"><img src="https://img.shields.io/badge/SDG-4-4C9F38?style=flat-square" alt="SDG 4"></a>
+  <a href="reports/validasi_gold.md"><img src="https://img.shields.io/badge/Validasi-16%2F16%20Lolos-2ea44f?style=flat-square" alt="Validasi 16/16 Lolos"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Lisensi-MIT%20%7C%20ODbL%201.0-0969DA?style=flat-square" alt="Lisensi MIT | ODbL 1.0"></a>
+</p>
 
 ## Pertanyaan yang Dijawab
 
